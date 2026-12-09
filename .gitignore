@@ -1,0 +1,25 @@
+# Build output
+dist/
+dist-cli/
+# Node
+node_modules/
+npm-debug.log*
+# Editor / OS
+.DS_Store
+.vscode/
+.remember/
+# Planning docs live in internal-libs, not here
+docs/
+# Live discovery scripts and output: they run against real tenants and hold client data
+spikes/
+# Snapshots hold client data
+out/
+# Secrets and local-only context
+.env*
+.agents/
+CLAUDE.md
+*.tgz
+.superpowers/
+# Claude Code per-user files
+**/.claude/settings.local.json
+**/CLAUDE.local.md

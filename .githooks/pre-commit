@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a commit whose staged changes look like client data. See tools/leak-check.mjs.
+exec node "$(git rev-parse --show-toplevel)/tools/leak-check.mjs" staged

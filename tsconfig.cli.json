@@ -1,0 +1,13 @@
+{
+  "//": "The CLI is Node-only and lives outside src/ so the library build stays Node-free.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-cli",
+    "types": ["node"],
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["cli/**/*.ts"],
+  "exclude": ["cli/**/*.test.ts", "dist", "dist-cli", "node_modules"]
+}
