@@ -55,4 +55,8 @@ jobs:
         run: node --version && ./node_modules/.bin/vitest run
 
       - name: Build CLI and run it
-        run: ./node_modules/.bin/tsc -p tsconfig.cli.json && node dist-cli/cli/main.js 2>&1 | grep -qi usage
+        # With no command the CLI prints usage and exits 2; a load error on this Node prints no usage.
+        run: |
+          ./node_modules/.bin/tsc -p tsconfig.cli.json
+          out=$(node dist-cli/cli/main.js 2>&1 || true)
+          grep -q '^Usage:' <<<"$out"
