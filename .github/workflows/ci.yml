@@ -14,7 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        # The package supports Node >=20, but pnpm 11 itself needs Node >=22.13. So pnpm installs and
+        # builds on Node 24, and the tests and the built CLI then run on each supported Node.
+        node: [20, 22, 24]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,7 +27,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -44,5 +46,13 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Switch to the Node under test
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ matrix.node }}
+
       - name: Test
-        run: pnpm test
+        run: node --version && ./node_modules/.bin/vitest run
+
+      - name: Build CLI and run it
+        run: ./node_modules/.bin/tsc -p tsconfig.cli.json && node dist-cli/cli/main.js 2>&1 | grep -qi usage
